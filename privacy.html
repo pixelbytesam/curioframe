@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — CurioFrame</title>
+  <meta name="description" content="Privacy Policy for the CurioFrame website and the private, owner-operated CurioFrame Automation YouTube publishing application.">
+  <link rel="canonical" href="https://pixelbytesam.github.io/curioframe/privacy.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="favicon.svg" alt="" width="32" height="32">
+        <span class="brand-name">CurioFrame</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="automation.html">Automation</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Privacy &amp; Data Handling</p>
+        <h1>Privacy Policy</h1>
+        <p>How CurioFrame handles data across this public website and the private, owner-operated CurioFrame YouTube publishing application.</p>
+        <div class="meta-row">
+          <span><strong>Effective Date:</strong> December 1, 2026</span>
+          <span><strong>Last Updated:</strong> December 1, 2026</span>
+          <span><strong>Contact:</strong> <a href="mailto:[INSERT PUBLIC EMAIL]">[INSERT PUBLIC EMAIL]</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <div class="container prose-container">
+        <h2>1. Overview &amp; Scope</h2>
+        <p>
+          This Privacy Policy explains the data practices of <strong>CurioFrame</strong>, covering both this public informational website and <strong>CurioFrame Automation</strong>, a private, owner-operated desktop publishing application built for managing releases on the official CurioFrame YouTube channel (<a href="[INSERT ACTUAL CHANNEL URL]" rel="noopener noreferrer" target="_blank">[INSERT ACTUAL CHANNEL URL]</a>).
+        </p>
+        <p>
+          CurioFrame Automation is operated exclusively by the channel owner on a private workstation. It is not a public Software-as-a-Service (SaaS) platform, does not accept third-party user registrations, and is not affiliated with or endorsed by Google LLC or YouTube.
+        </p>
+
+        <h2>2. Public Website Data Practices</h2>
+        <p>
+          This website is a static HTML and CSS site. It does <strong>not</strong> use analytics scripts, advertising trackers, behavioral profiling, user accounts, or application cookies.
+        </p>
+        <p>
+          When you visit this website, standard technical connection metadata (such as your IP address, browser type, and requested URL) may be processed automatically by our static hosting provider (GitHub Pages) in accordance with the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub General Privacy Statement</a>. If you contact us by email, we use your email address and message contents solely to respond to your inquiry.
+        </p>
+
+        <h2>3. Purpose of the CurioFrame Publishing Application</h2>
+        <p>
+          CurioFrame Automation connects to the official <strong>YouTube Data API v3</strong> using Google OAuth 2.0 solely to perform owner-authorized channel publishing operations:
+        </p>
+        <ul>
+          <li>Verifying that the authenticated YouTube channel matches the configured CurioFrame channel before any upload occurs.</li>
+          <li>Uploading manually approved video files together with their prepared title, description, tags, language, and disclosure metadata.</li>
+          <li>Scheduling future publication dates and times (uploading videos initially with <code>privacyStatus=private</code> and a future <code>publishAt</code> timestamp) and verifying that scheduled releases transition cleanly.</li>
+          <li>Uploading optional subtitle/caption tracks (<code>.srt</code> files) associated with uploaded videos.</li>
+        </ul>
+
+        <h2>4. Google Account &amp; YouTube Data Accessed</h2>
+        <p>
+          The application requests only the minimum Google OAuth 2.0 scopes needed for its configured publishing features, using an OAuth 2.0 Desktop loopback flow with Proof Key for Code Exchange (PKCE). It never requests or stores your Google account password.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>OAuth Scope / API Endpoint</th>
+                <th>Data Accessed</th>
+                <th>Why It Is Necessary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/youtube.upload</code><br>(<code>videos.insert</code>)</td>
+                <td>Video media upload streams, video snippet metadata (title, description, tags, category, language), and status settings (<code>privacyStatus</code>, <code>publishAt</code>, audience/synthetic-media flags).</td>
+                <td>Required to upload manually approved video files and assign scheduled publishing metadata to the CurioFrame channel.</td>
+              </tr>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/youtube.force-ssl</code><br>(<code>channels.list</code>, <code>videos.list</code>, <code>captions.insert</code>)</td>
+                <td>Authenticated channel ID, channel title, custom URL, channel privacy status; uploaded video status; and caption track uploads when caption publishing is enabled.</td>
+                <td>Required by YouTube Data API v3 to upload caption tracks alongside verifying channel identity and scheduled video status.</td>
+              </tr>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/youtube.readonly</code><br>(when captions are disabled)</td>
+                <td>Read-only channel identity (<code>channels.list</code>) and video status (<code>videos.list</code>).</td>
+                <td>Used instead of <code>youtube.force-ssl</code> when caption uploads are turned off, ensuring least-privilege access strictly for identity and schedule verification.</td>
+              </tr>
+              <tr>
+                <td>OAuth 2.0 Token Response</td>
+                <td>OAuth access token, refresh token, token type, granted scope list, expiration timestamp, and token endpoint URI.</td>
+                <td>Maintains authenticated API sessions locally without prompting for repeated logins on every upload run.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The application does <strong>not</strong> access personal Gmail messages, Google Drive files, viewer personal data, YouTube Analytics subscriber lists, private comments, or browsing history.
+        </p>
+
+        <h2>5. Local Storage, DPAPI Encryption &amp; Retention</h2>
+        <p>
+          All operational data handled by CurioFrame Automation stays locally on the owner's Windows workstation. No external third-party cloud database or telemetry server is used.
+        </p>
+        <ul>
+          <li><strong>Encrypted OAuth Tokens:</strong> OAuth access and refresh tokens are stored locally in encrypted form using the <strong>Windows Data Protection API (DPAPI)</strong> (<code>CryptProtectData</code> / <code>CryptUnprotectData</code>). Decryption is restricted to the specific Windows user account on the machine where authorization was performed.</li>
+          <li><strong>Local Publishing Queue Database:</strong> A local SQLite database records non-secret operational state to prevent duplicate uploads and support resumable transfers: video file SHA-256 checksums, story identifiers, local file names/paths/sizes, upload and caption statuses, YouTube video IDs, resumable upload session URIs, scheduled and published timestamps, published video URLs, and retry event records.</li>
+          <li><strong>Local Logs &amp; Media Files:</strong> Rotating operational log files (capped in size and count) and local copies of staged, scheduled, published, or failed video, metadata, and caption files are stored locally for troubleshooting and archive verification.</li>
+          <li><strong>Retention:</strong> Local tokens, queue records, and logs are retained only for as long as needed to operate the channel publishing workflow and maintain upload integrity, and may be deleted directly by the owner at any time.</li>
+        </ul>
+
+        <h2>6. Data Sharing &amp; Disclosure</h2>
+        <p>
+          CurioFrame does <strong>not</strong> sell, rent, trade, or share Google user data or YouTube API data with third-party advertisers, analytics providers, data brokers, or unrelated services.
+        </p>
+        <p>
+          Data leaves the owner's local workstation only in direct HTTPS communications with official Google OAuth 2.0 and YouTube Data API v3 endpoints (such as <code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, and <code>www.googleapis.com</code>) to carry out authorized publishing actions, or if disclosure were ever strictly required by applicable law or valid legal process.
+        </p>
+
+        <h2>7. Google API Services User Data Policy &amp; Limited Use</h2>
+        <div class="callout">
+          <p>
+            CurioFrame Automation's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer" target="_blank">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements.
+          </p>
+          <ul>
+            <li>Data obtained through Google APIs is used strictly to perform the owner-facing video publishing, scheduling, verification, and captioning features of the application.</li>
+            <li>No Google API user data is transferred to third parties, used for serving advertisements, or used to train generalized artificial intelligence or machine learning models.</li>
+            <li>No external humans read Google account data accessed by the application.</li>
+          </ul>
+        </div>
+
+        <h2>8. YouTube Terms &amp; Google Privacy Links</h2>
+        <p>
+          Use of YouTube API Services is also governed by YouTube and Google policies. Helpful official references include:
+        </p>
+        <ul>
+          <li><a href="https://www.youtube.com/t/terms" rel="noopener noreferrer" target="_blank">YouTube Terms of Service</a></li>
+          <li><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" rel="noopener noreferrer" target="_blank">YouTube API Services Terms of Service</a></li>
+          <li><a href="https://developers.google.com/youtube/terms/developer-policies" rel="noopener noreferrer" target="_blank">YouTube API Services Developer Policies</a></li>
+          <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a></li>
+          <li><a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer" target="_blank">Google API Services User Data Policy</a></li>
+        </ul>
+
+        <h2>9. Revoking Access &amp; Requesting Data Deletion</h2>
+        <h3>Revoking Google Account Permissions</h3>
+        <p>
+          Because the application uses Google OAuth 2.0, authorization can be revoked at any time through Google's account security settings:
+        </p>
+        <ul>
+          <li>Visit <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer" target="_blank">Google Account Third-Party Apps &amp; Services (myaccount.google.com/permissions)</a> (or <a href="https://security.google.com/settings/security/permissions" rel="noopener noreferrer" target="_blank">Google Security Permissions</a>), locate the CurioFrame application, and select <strong>Remove Access</strong>.</li>
+          <li>Revoking access immediately invalidates future token refreshes. The owner may also delete the local encrypted DPAPI token file on the workstation.</li>
+        </ul>
+
+        <h3>Data Deletion</h3>
+        <p>
+          Because CurioFrame Automation runs locally for a single owner and does not maintain public user accounts or remote databases, deleting the local encrypted token file, local SQLite queue database, and local log files removes all stored application state. If you have contacted CurioFrame by email and wish to request deletion of your correspondence, or if you have any data deletion questions, email <a href="mailto:[INSERT PUBLIC EMAIL]">[INSERT PUBLIC EMAIL]</a>.
+        </p>
+
+        <h2>10. Security Practices &amp; Limitations</h2>
+        <p>
+          Reasonable technical safeguards are built into the publishing tool, including PKCE (<code>S256</code>) during OAuth authorization, Windows DPAPI token encryption, strict channel-ID verification prior to upload, single-instance file locking, and approval-folder gating so unapproved or intermediate renders are not uploaded.
+        </p>
+        <p>
+          At the same time, no local software or internet hosting environment can guarantee absolute security. Local token security relies on the physical security and Windows user account protection of the owner's workstation, and public website delivery relies on GitHub Pages infrastructure.
+        </p>
+
+        <h2>11. Changes to This Policy &amp; Contact</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect changes in our publishing tools, website, or applicable Google and YouTube API policies. Any updates will be posted on this page with a revised &ldquo;Last Updated&rdquo; date.
+        </p>
+        <p>
+          Questions regarding this Privacy Policy may be directed to <a href="mailto:[INSERT PUBLIC EMAIL]">[INSERT PUBLIC EMAIL]</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong class="brand-name">CurioFrame</strong>
+          <p>Cinematic 2D and 3D animated storytelling across history, science, engineering, and remarkable true discoveries.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer navigation">
+          <li><a href="about.html">About</a></li>
+          <li><a href="automation.html">Automation</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="[INSERT ACTUAL CHANNEL URL]" rel="noopener noreferrer" target="_blank">YouTube Channel</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 CurioFrame. All rights reserved.</span>
+        <span>Independent studio &mdash; not affiliated with Google or YouTube.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

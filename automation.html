@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automation — CurioFrame</title>
+  <meta name="description" content="Overview of CurioFrame Automation, a private desktop YouTube publishing application using the official YouTube Data API v3.">
+  <link rel="canonical" href="https://pixelbytesam.github.io/curioframe/automation.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="favicon.svg" alt="" width="32" height="32">
+        <span class="brand-name">CurioFrame</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="automation.html" aria-current="page">Automation</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Channel Operations</p>
+        <h1>CurioFrame Automation</h1>
+        <p>Transparency overview of our private, owner-operated desktop publishing tool for the official CurioFrame YouTube channel.</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <div class="container prose-container">
+        <h2>What CurioFrame Automation Is</h2>
+        <p>
+          <strong>CurioFrame Automation</strong> is a private desktop publishing application used exclusively by the CurioFrame channel owner to upload and schedule finished episodes on the official CurioFrame YouTube channel (<a href="[INSERT ACTUAL CHANNEL URL]" rel="noopener noreferrer" target="_blank">[INSERT ACTUAL CHANNEL URL]</a>).
+        </p>
+        <p>
+          It is <strong>not</strong> a public SaaS product, web platform, or multi-user service, and it is not open for external signups.
+        </p>
+
+        <h2>Core Operating Principles</h2>
+        <ul>
+          <li><strong>Official YouTube Data API v3:</strong> All channel checks, video uploads, scheduling, and optional caption uploads run strictly through official Google OAuth 2.0 and YouTube Data API v3 endpoints.</li>
+          <li><strong>Manual Approval Gate:</strong> Only final video files that have been reviewed and manually approved by the channel owner are eligible for upload. Unapproved drafts and intermediate renders are never uploaded.</li>
+          <li><strong>Scheduled Publishing:</strong> Approved episodes are uploaded as private drafts with an explicit future scheduled release time (<code>publishAt</code>) and verified remotely before moving forward.</li>
+          <li><strong>Google OAuth Authorization:</strong> Authorization uses Google OAuth 2.0 desktop authorization with locally protected tokens. The application never asks for or stores Google account passwords.</li>
+          <li><strong>No Unrelated Scraping or Spam:</strong> The tool operates only on the owner's verified channel and does not automate comments, subscriptions, bulk scraping, or third-party accounts.</li>
+        </ul>
+
+        <h2>Independence Notice</h2>
+        <div class="callout">
+          <p>
+            CurioFrame and CurioFrame Automation are independent projects and are <strong>not</strong> affiliated with, sponsored by, or endorsed by Google LLC or YouTube.
+          </p>
+        </div>
+
+        <h2>Related Documentation</h2>
+        <p>
+          For full details on OAuth scopes, local token encryption, retention, and permission revocation, please read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>. For questions, reach us via our <a href="contact.html">Contact</a> page.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong class="brand-name">CurioFrame</strong>
+          <p>Cinematic 2D and 3D animated storytelling across history, science, engineering, and remarkable true discoveries.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer navigation">
+          <li><a href="about.html">About</a></li>
+          <li><a href="automation.html">Automation</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="[INSERT ACTUAL CHANNEL URL]" rel="noopener noreferrer" target="_blank">YouTube Channel</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 CurioFrame. All rights reserved.</span>
+        <span>Independent studio &mdash; not affiliated with Google or YouTube.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

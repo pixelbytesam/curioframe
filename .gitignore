@@ -1,0 +1,23 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local secrets & credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.dpapi
+client_secret*.json
+credentials*.json
+token*.json
+
+# Temporary logs & build artifacts
+*.log
+*.tmp
