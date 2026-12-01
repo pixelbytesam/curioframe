@@ -139,6 +139,12 @@ summary:focus-visible {
   height: 32px;
   flex-shrink: 0;
   display: block;
+  object-fit: contain;
+}
+
+.brand-mark--footer {
+  width: 28px;
+  height: 28px;
 }
 
 .brand-name {
